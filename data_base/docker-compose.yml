@@ -1,0 +1,36 @@
+services:
+  mysql:
+    # On ajoute le chemin complet du Docker Hub
+    image: docker.io/library/mysql:8.0
+    container_name: mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: test_db
+      MYSQL_USER: test_user
+      MYSQL_PASSWORD: "123456"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    # On ajoute le chemin complet du Docker Hub
+    image: docker.io/phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "9191:80"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
+
+networks:
+  default:
+    name: environement-network
+    external: true
