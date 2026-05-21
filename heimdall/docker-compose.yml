@@ -1,0 +1,16 @@
+services:
+  heimdall:
+    image: lscr.io/linuxserver/heimdall:latest
+    container_name: heimdall
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Paris  # Ajusté pour ton fuseau horaire
+      - ALLOW_INTERNAL_REQUESTS=false
+    volumes:
+      # Le chemin absolu vers ton dossier personnel avec le :Z pour SELinux
+      - /home/baptistep/docker/heimdall/config:/config:Z
+    ports:
+      - "8081:80"
+      - "8443:443"
+    restart: unless-stopped
